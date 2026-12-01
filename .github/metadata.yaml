@@ -1,0 +1,5 @@
+description: "EPUB rendering infrastructure for generating EPUB components"
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions

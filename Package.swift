@@ -1,0 +1,63 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+    name: "epub-render",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "EPUB Rendering", targets: ["EPUB Rendering"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/html", branch: "main"),
+        .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
+        .package(url: "https://github.com/rule-codes/epub-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-21320", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
+    ],
+    targets: [
+        .target(
+            name: "EPUB Rendering",
+            dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "HTML", package: "html"),
+                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "EPUB Standard", package: "epub-standard"),
+                .product(name: "ISO 21320", package: "iso-21320"),
+                .product(name: "BCP 47", package: "ietf-bcp-47"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "ISO 8601", package: "iso-8601"),
+            ]
+        ),
+        .testTarget(
+            name: "EPUB Rendering Tests",
+            dependencies: [
+                .target(name: "EPUB Rendering"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "BCP 47", package: "ietf-bcp-47"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "ISO 8601", package: "iso-8601"),
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin].contains(target.type) {
+    let existing = target.swiftSettings ?? []
+    target.swiftSettings =
+        existing + [
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+        ]
+}
