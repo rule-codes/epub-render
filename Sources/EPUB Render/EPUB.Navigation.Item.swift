@@ -1,0 +1,15 @@
+public import RFC_3987
+
+extension EPUB.Navigation {
+    public struct Item: Sendable {
+        public var title: String
+        public var href: IETF.RFC.`3987`.IRI.Reference
+        public var children: [Item]
+
+        public init(title: String, href: IETF.RFC.`3987`.IRI.Reference, children: [Item] = []) {
+            self.title = title
+            self.href = href
+            self.children = children
+        }
+    }
+}

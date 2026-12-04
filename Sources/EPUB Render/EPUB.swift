@@ -2,34 +2,54 @@ public enum EPUB {}
 
 @usableFromInline
 func escapeXML(_ string: String) -> String {
-    var result = ""
-    result.reserveCapacity(string.count)
-    for char in string.unicodeScalars {
-        switch char {
-        case "&":
-            result += "&amp;"
+    var result: [UInt8] = []
+    result.reserveCapacity(string.utf8.count)
+    for byte in string.utf8 {
+        switch byte {
+        case UInt8(ascii: "&"):
+            result += "&amp;".utf8
 
-        case "<":
-            result += "&lt;"
+        case UInt8(ascii: "<"):
+            result += "&lt;".utf8
 
-        case ">":
-            result += "&gt;"
+        case UInt8(ascii: ">"):
+            result += "&gt;".utf8
 
-        case "\"":
-            result += "&quot;"
+        case UInt8(ascii: "\""):
+            result += "&quot;".utf8
 
-        case "'":
-            result += "&apos;"
+        case UInt8(ascii: "'"):
+            result += "&apos;".utf8
 
         default:
-            result.append(Character(char))
+            result.append(byte)
         }
     }
-    return result
+    return String(decoding: result, as: UTF8.self)
 }
 
 extension EPUB {
+    /// A date and a time of day in UTC as `CCYY-MM-DDThh:mm:ssZ`, as `dcterms:modified` takes it.
+    public static func date<Field: BinaryInteger>(
+        year: Field,
+        month: Field,
+        day: Field,
+        hour: Field = 0,
+        minute: Field = 0,
+        second: Field = 0
+    ) -> String {
+        String(
+            format: "%04d-%02d-%02dT%02d:%02d:%02dZ",
+            Int(clamping: year),
+            Int(clamping: month),
+            Int(clamping: day),
+            Int(clamping: hour),
+            Int(clamping: minute),
+            Int(clamping: second)
+        )
+    }
 
+    @available(*, deprecated, renamed: "date(year:month:day:hour:minute:second:)")
     public static func iso8601Date(
         year: Int,
         month: Int,
@@ -38,15 +58,7 @@ extension EPUB {
         minute: Int = 0,
         second: Int = 0
     ) -> String {
-        String(
-            format: "%04d-%02d-%02dT%02d:%02d:%02dZ",
-            year,
-            month,
-            day,
-            hour,
-            minute,
-            second
-        )
+        date(year: year, month: month, day: day, hour: hour, minute: minute, second: second)
     }
 }
 

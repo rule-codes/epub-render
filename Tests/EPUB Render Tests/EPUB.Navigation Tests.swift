@@ -2,7 +2,7 @@ import BCP_47
 import RFC_3987
 import Testing
 
-@testable import EPUB_Rendering
+@testable import EPUB_Render
 
 enum `EPUB.Navigation Tests` {}
 

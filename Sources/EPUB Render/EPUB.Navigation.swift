@@ -1,5 +1,5 @@
 public import BCP_47
-public import RFC_3987
+import RFC_3987
 
 extension EPUB {
 
@@ -7,18 +7,6 @@ extension EPUB {
 }
 
 extension EPUB.Navigation {
-
-    public struct Item: Sendable {
-        public var title: String
-        public var href: IETF.RFC.`3987`.IRI.Reference
-        public var children: [Item]
-
-        public init(title: String, href: IETF.RFC.`3987`.IRI.Reference, children: [Item] = []) {
-            self.title = title
-            self.href = href
-            self.children = children
-        }
-    }
 
     /// Throws ``Error/empty`` when `items` is empty: EPUB requires the `toc`
     /// nav's list to hold at least one entry.

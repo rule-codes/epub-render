@@ -1,0 +1,38 @@
+public import BCP_47
+public import ISO_8601
+
+extension EPUB.Package {
+    public struct Metadata: Sendable {
+        public var identifier: String
+        public var title: String
+        public var language: BCP47.Tag
+        public var creators: [String]
+        public var publisher: String?
+        public var date: ISO.`8601`.CalendarDate.Reduced?
+        public var description: String?
+        public var subjects: [String]
+        public var modified: ISO.`8601`.DateTime
+
+        public init(
+            identifier: String,
+            title: String,
+            language: BCP47.Tag,
+            creators: [String] = [],
+            publisher: String? = nil,
+            date: ISO.`8601`.CalendarDate.Reduced? = nil,
+            description: String? = nil,
+            subjects: [String] = [],
+            modified: ISO.`8601`.DateTime
+        ) {
+            self.identifier = identifier
+            self.title = title
+            self.language = language
+            self.creators = creators
+            self.publisher = publisher
+            self.date = date
+            self.description = description
+            self.subjects = subjects
+            self.modified = modified
+        }
+    }
+}

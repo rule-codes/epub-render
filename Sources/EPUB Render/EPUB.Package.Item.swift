@@ -1,0 +1,17 @@
+public import RFC_3987
+
+extension EPUB.Package {
+    public struct Item: Sendable {
+        public var id: String
+        public var href: IETF.RFC.`3987`.IRI.Reference
+        public var media: String
+        public var properties: [String]
+
+        public init(id: String, href: IETF.RFC.`3987`.IRI.Reference, media: String, properties: [String] = []) {
+            self.id = id
+            self.href = href
+            self.media = media
+            self.properties = properties
+        }
+    }
+}

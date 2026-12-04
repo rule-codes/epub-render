@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "EPUB Rendering", targets: ["EPUB Rendering"])
+        .library(name: "EPUB Render", targets: ["EPUB Render"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -26,7 +26,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "EPUB Rendering",
+            name: "EPUB Render",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTML", package: "html"),
@@ -39,9 +39,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "EPUB Rendering Tests",
+            name: "EPUB Render Tests",
             dependencies: [
-                .target(name: "EPUB Rendering"),
+                .target(name: "EPUB Render"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "BCP 47", package: "ietf-bcp-47"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
