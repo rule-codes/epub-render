@@ -1,5 +1,5 @@
-public import BCP_47
-import RFC_3987
+public import IETF_BCP_47
+import IETF_RFC_3987
 
 extension EPUB {
 
@@ -14,7 +14,7 @@ extension EPUB.Navigation {
         title: String,
         heading: String,
         items: [Item],
-        language: BCP47.Tag
+        language: IETF.BCP.`47`.Tag
     ) throws(EPUB.Navigation.Error) -> String {
         guard !items.isEmpty else { throw .empty }
 

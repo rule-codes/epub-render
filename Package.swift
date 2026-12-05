@@ -30,11 +30,11 @@ let package = Package(
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTML", package: "html"),
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C EPUB", package: "w3c-epub"),
                 .product(name: "ISO 21320", package: "iso-21320"),
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "ISO 8601", package: "iso-8601"),
             ]
         ),
@@ -43,8 +43,8 @@ let package = Package(
             dependencies: [
                 .target(name: "EPUB Render"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "ISO 8601", package: "iso-8601"),
             ]
         ),

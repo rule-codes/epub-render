@@ -1,6 +1,6 @@
-import BCP_47
+import IETF_BCP_47
 import ISO_8601
-import RFC_3987
+import IETF_RFC_3987
 import Testing
 
 @testable import EPUB_Render
@@ -15,7 +15,7 @@ extension `EPUB.Package Tests` {
             EPUB.Package.Metadata(
                 identifier: "urn:uuid:example",
                 title: "Example",
-                language: try BCP47.Tag("en"),
+                language: try IETF.BCP.`47`.Tag("en"),
                 modified: try ISO.`8601`.DateTime(year: 2025, month: 1, day: 2)
             )
         }

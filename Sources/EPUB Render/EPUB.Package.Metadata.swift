@@ -1,11 +1,11 @@
-public import BCP_47
+public import IETF_BCP_47
 public import ISO_8601
 
 extension EPUB.Package {
     public struct Metadata: Sendable {
         public var identifier: String
         public var title: String
-        public var language: BCP47.Tag
+        public var language: IETF.BCP.`47`.Tag
         public var creators: [String]
         public var publisher: String?
         public var date: ISO.`8601`.CalendarDate.Reduced?
@@ -16,7 +16,7 @@ extension EPUB.Package {
         public init(
             identifier: String,
             title: String,
-            language: BCP47.Tag,
+            language: IETF.BCP.`47`.Tag,
             creators: [String] = [],
             publisher: String? = nil,
             date: ISO.`8601`.CalendarDate.Reduced? = nil,

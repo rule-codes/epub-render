@@ -1,4 +1,4 @@
-public import BCP_47
+public import IETF_BCP_47
 
 extension EPUB {
     public enum Chapter {}
@@ -8,7 +8,7 @@ extension EPUB.Chapter {
     public static func xhtml(
         title: String,
         body: String,
-        language: BCP47.Tag,
+        language: IETF.BCP.`47`.Tag,
         stylesheets: [String] = []
     ) -> String {
         var xml = """

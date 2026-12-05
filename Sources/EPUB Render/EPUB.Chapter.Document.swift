@@ -1,13 +1,13 @@
-public import BCP_47
+public import IETF_BCP_47
 import Byte
 public import HTML
-public import HTML_Rendering_Core
+import HTML_Render
 
 extension EPUB.Chapter {
     public struct Document<Content: HTML.View>: Sendable where Content: Sendable {
         public let title: String
 
-        public let language: BCP47.Tag
+        public let language: IETF.BCP.`47`.Tag
 
         public let stylesheets: [String]
 
@@ -15,7 +15,7 @@ extension EPUB.Chapter {
 
         public init(
             title: String,
-            language: BCP47.Tag,
+            language: IETF.BCP.`47`.Tag,
             stylesheets: [String] = [],
             @HTML.Builder content: () -> Content
         ) {
