@@ -25,9 +25,4 @@ extension EPUB.Render.Context {
     public init(version: W3C.EPUB.Version = .v3_3) {
         self.init(version: version, ncx: false, compression: 6)
     }
-
-    @available(*, deprecated, message: "rewrite: init(version: $0, ncx: $1, compression: 6)")
-    public init(version: W3C.EPUB.Version = .v3_3, ncx: Bool) {
-        self.init(version: version, ncx: ncx, compression: 6)
-    }
 }

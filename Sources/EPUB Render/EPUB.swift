@@ -48,18 +48,6 @@ extension EPUB {
             Int(clamping: second)
         )
     }
-
-    @available(*, deprecated, renamed: "date(year:month:day:hour:minute:second:)")
-    public static func iso8601Date(
-        year: Int,
-        month: Int,
-        day: Int,
-        hour: Int = 0,
-        minute: Int = 0,
-        second: Int = 0
-    ) -> String {
-        date(year: year, month: month, day: day, hour: hour, minute: minute, second: second)
-    }
 }
 
 extension String {
