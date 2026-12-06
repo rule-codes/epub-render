@@ -1,5 +1,3 @@
-public enum EPUB {}
-
 @usableFromInline
 func escapeXML(_ string: String) -> String {
     var result: [UInt8] = []
@@ -26,28 +24,6 @@ func escapeXML(_ string: String) -> String {
         }
     }
     return String(decoding: result, as: UTF8.self)
-}
-
-extension EPUB {
-    /// A date and a time of day in UTC as `CCYY-MM-DDThh:mm:ssZ`, as `dcterms:modified` takes it.
-    public static func date<Field: BinaryInteger>(
-        year: Field,
-        month: Field,
-        day: Field,
-        hour: Field = 0,
-        minute: Field = 0,
-        second: Field = 0
-    ) -> String {
-        String(
-            format: "%04d-%02d-%02dT%02d:%02d:%02dZ",
-            Int(clamping: year),
-            Int(clamping: month),
-            Int(clamping: day),
-            Int(clamping: hour),
-            Int(clamping: minute),
-            Int(clamping: second)
-        )
-    }
 }
 
 extension String {

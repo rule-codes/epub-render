@@ -1,11 +1,11 @@
 public import IETF_RFC_3987
 
-extension EPUB {
+extension EPUB.Render {
 
     public enum Container {}
 }
 
-extension EPUB.Container {
+extension EPUB.Render.Container {
 
     public static func xml(packagePath: IETF.RFC.`3987`.IRI.Reference) -> String {
         """

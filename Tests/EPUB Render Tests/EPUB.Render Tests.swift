@@ -27,7 +27,7 @@ struct `Render Tests` {
 
     @Test
     func `A date is written in UTC, padded, from any integer type`() {
-        #expect(EPUB.date(year: 2025, month: 1, day: 2) == "2025-01-02T00:00:00Z")
-        #expect(EPUB.date(year: Int16(987), month: 3, day: 4, hour: 5, minute: 6, second: 7) == "0987-03-04T05:06:07Z")
+        #expect(EPUB.Render.date(year: 2025, month: 1, day: 2) == "2025-01-02T00:00:00Z")
+        #expect(EPUB.Render.date(year: Int16(987), month: 3, day: 4, hour: 5, minute: 6, second: 7) == "0987-03-04T05:06:07Z")
     }
 }

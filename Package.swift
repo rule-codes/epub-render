@@ -16,6 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/epub", branch: "main"),
         .package(url: "https://github.com/rule-codes/html", branch: "main"),
         .package(url: "https://github.com/rule-codes/html-render", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-epub", branch: "main"),
@@ -29,6 +30,7 @@ let package = Package(
             name: "EPUB Render",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
+                .product(name: "EPUB", package: "epub"),
                 .product(name: "HTML", package: "html"),
                 .product(name: "HTML Render", package: "html-render"),
                 .product(name: "W3C EPUB", package: "w3c-epub"),

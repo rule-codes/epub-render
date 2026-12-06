@@ -2,12 +2,12 @@ import IETF_BCP_47
 import IETF_RFC_3987
 import ISO_8601
 
-extension EPUB {
+extension EPUB.Render {
 
     public enum Package {}
 }
 
-extension EPUB.Package {
+extension EPUB.Render.Package {
 
     /// EPUB 3 holds `dcterms:modified` to `CCYY-MM-DDThh:mm:ssZ`: UTC, in whole seconds.
     private static func modifiedText(_ value: ISO.`8601`.DateTime) -> String {
@@ -22,7 +22,7 @@ extension EPUB.Package {
         metadata: Metadata,
         manifest: [Item],
         spine: [Spine.Item]
-    ) throws(EPUB.Package.Error) -> String {
+    ) throws(EPUB.Render.Package.Error) -> String {
         let manifestIDs = Set(manifest.map(\.id))
         if let unknown = spine.first(where: { !manifestIDs.contains($0.idref) }) {
             throw .unknownSpineItem(idref: unknown.idref)

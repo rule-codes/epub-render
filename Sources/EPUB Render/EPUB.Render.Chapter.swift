@@ -1,10 +1,10 @@
 public import IETF_BCP_47
 
-extension EPUB {
+extension EPUB.Render {
     public enum Chapter {}
 }
 
-extension EPUB.Chapter {
+extension EPUB.Render.Chapter {
     public static func xhtml(
         title: String,
         body: String,

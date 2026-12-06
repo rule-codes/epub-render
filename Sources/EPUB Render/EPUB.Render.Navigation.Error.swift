@@ -1,4 +1,4 @@
-extension EPUB.Navigation {
+extension EPUB.Render.Navigation {
 
     /// A navigation document that EPUB forbids.
     public enum Error: Swift.Error, Sendable, Hashable {

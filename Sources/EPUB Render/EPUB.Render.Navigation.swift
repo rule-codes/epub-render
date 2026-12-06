@@ -1,12 +1,12 @@
 public import IETF_BCP_47
 import IETF_RFC_3987
 
-extension EPUB {
+extension EPUB.Render {
 
     public enum Navigation {}
 }
 
-extension EPUB.Navigation {
+extension EPUB.Render.Navigation {
 
     /// Throws ``Error/empty`` when `items` is empty: EPUB requires the `toc`
     /// nav's list to hold at least one entry.
@@ -15,7 +15,7 @@ extension EPUB.Navigation {
         heading: String,
         items: [Item],
         language: IETF.BCP.`47`.Tag
-    ) throws(EPUB.Navigation.Error) -> String {
+    ) throws(EPUB.Render.Navigation.Error) -> String {
         guard !items.isEmpty else { throw .empty }
 
         var xml = """

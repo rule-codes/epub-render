@@ -1,6 +1,6 @@
 public import IETF_RFC_3987
 
-extension EPUB.Package {
+extension EPUB.Render.Package {
     public struct Item: Sendable {
         public var id: String
         public var href: IETF.RFC.`3987`.IRI.Reference

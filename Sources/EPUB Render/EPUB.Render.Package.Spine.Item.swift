@@ -1,4 +1,4 @@
-extension EPUB.Package.Spine {
+extension EPUB.Render.Package.Spine {
 
     public struct Item: Sendable {
         public var idref: String

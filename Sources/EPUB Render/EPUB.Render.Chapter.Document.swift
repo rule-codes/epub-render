@@ -3,7 +3,7 @@ public import HTML
 import HTML_Render
 public import IETF_BCP_47
 
-extension EPUB.Chapter {
+extension EPUB.Render.Chapter {
     public struct Document<Content: HTML.View>: Sendable where Content: Sendable {
         public let title: String
 
@@ -27,7 +27,7 @@ extension EPUB.Chapter {
     }
 }
 
-extension EPUB.Chapter.Document {
+extension EPUB.Render.Chapter.Document {
     public func xhtml() -> String {
         let bodyBytes: [Byte] = [Byte](content)
         let bodyHTML = String(decoding: bodyBytes, as: UTF8.self)
