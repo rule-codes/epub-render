@@ -1,7 +1,7 @@
-public import IETF_BCP_47
 import Byte
 public import HTML
 import HTML_Render
+public import IETF_BCP_47
 
 extension EPUB.Chapter {
     public struct Document<Content: HTML.View>: Sendable where Content: Sendable {

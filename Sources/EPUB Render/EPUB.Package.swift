@@ -1,6 +1,6 @@
 import IETF_BCP_47
-import ISO_8601
 import IETF_RFC_3987
+import ISO_8601
 
 extension EPUB {
 
