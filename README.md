@@ -1,6 +1,6 @@
 # epub-render
 
-Use this package when you need the text of the files inside an EPUB 3 publication: the container document (`EPUB.Render.Container`), the package document with its metadata, manifest and spine (`EPUB.Render.Package`), the navigation document (`EPUB.Render.Navigation`), and chapter content documents, either from an HTML view (`EPUB.Render.Chapter.Document`) or from a ready-made body string (`EPUB.Render.Chapter`). Every renderer returns a `Swift.String`; zipping those files into an `.epub` archive is left to the caller. The product and module are `EPUB Render` (`EPUB_Render`), and `EPUB.Render` holds a rendering's settings (`Context`) and result (`Output`). For the EPUB specification's own model, use swift-epub-standard (re-exported here as `W3C.EPUB`).
+Use this package when you need the text of the files inside an EPUB 3 publication: the container document (`EPUB.Render.Container`), the package document with its metadata, manifest and spine (`EPUB.Render.Package`), the navigation document (`EPUB.Render.Navigation`), and chapter content documents, either from an HTML view (`EPUB.Render.Chapter.Document`) or from a ready-made body string (`EPUB.Render.Chapter`). Every renderer returns a `Swift.String`; zipping those files into an `.epub` archive is left to the caller. The product and module are `EPUB Render` (`EPUB_Render`), and `EPUB.Render` holds a rendering's settings (`Context`) and result (`Output`). For the EPUB specification's own model, use epub (re-exported here as `W3C.EPUB`).
 
 ## Laws
 
