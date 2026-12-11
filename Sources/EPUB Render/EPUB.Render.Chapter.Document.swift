@@ -4,7 +4,7 @@ import HTML_Render
 public import IETF_BCP_47
 
 extension EPUB.Render.Chapter {
-    public struct Document<Content: HTML.View>: Sendable where Content: Sendable {
+    @frozen public struct Document<Content: HTML.View>: Sendable where Content: Sendable {
         public let title: String
 
         public let language: IETF.BCP.`47`.Tag

@@ -4,20 +4,17 @@ import ISO_8601
 
 extension EPUB.Render {
 
-    public enum Package {}
+    @frozen public enum Package {}
 }
 
 extension EPUB.Render.Package {
 
-    /// EPUB 3 holds `dcterms:modified` to `CCYY-MM-DDThh:mm:ssZ`: UTC, in whole seconds.
     private static func modifiedText(_ value: ISO.`8601`.DateTime) -> String {
         let text = ISO.`8601`.DateTime.Formatter.format(value, timezone: .utc)
         guard let fraction = text.firstIndex(of: ".") else { return text }
         return String(text[..<fraction]) + "Z"
     }
 
-    /// Throws ``Error/unknownSpineItem(idref:)`` when a spine item names no
-    /// manifest item.
     public static func xml(
         metadata: Metadata,
         manifest: [Item],

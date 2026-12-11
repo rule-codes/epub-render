@@ -1,7 +1,7 @@
 public import W3C_EPUB
 
 extension EPUB.Render {
-    public struct Context: Sendable {
+    @frozen public struct Context: Sendable {
         public var version: W3C.EPUB.Version
 
         public var ncx: Bool
@@ -21,7 +21,6 @@ extension EPUB.Render {
 }
 
 extension EPUB.Render.Context {
-    /// A context for `version` with no NCX and compression level 6.
     public init(version: W3C.EPUB.Version = .v3_3) {
         self.init(version: version, ncx: false, compression: 6)
     }

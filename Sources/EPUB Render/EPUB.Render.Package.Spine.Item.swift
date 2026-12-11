@@ -1,6 +1,6 @@
 extension EPUB.Render.Package.Spine {
 
-    public struct Item: Sendable {
+    @frozen public struct Item: Sendable {
         public var idref: String
         public var linear: Bool
 

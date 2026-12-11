@@ -1,10 +1,8 @@
 extension EPUB {
-    /// The parts of an EPUB publication that epub-render writes: its package document, navigation, container and chapters, with the settings and the result of rendering it.
-    public enum Render {}
+    @frozen public enum Render {}
 }
 
 extension EPUB.Render {
-    /// A date and a time of day in UTC as `CCYY-MM-DDThh:mm:ssZ`, as `dcterms:modified` takes it.
     public static func date<Field: BinaryInteger>(
         year: Field,
         month: Field,

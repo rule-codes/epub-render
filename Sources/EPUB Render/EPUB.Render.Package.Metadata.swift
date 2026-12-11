@@ -2,7 +2,7 @@ public import IETF_BCP_47
 public import ISO_8601
 
 extension EPUB.Render.Package {
-    public struct Metadata: Sendable {
+    @frozen public struct Metadata: Sendable {
         public var identifier: String
         public var title: String
         public var language: IETF.BCP.`47`.Tag

@@ -1,3 +1,3 @@
 extension EPUB.Render.Package {
-    public enum Spine {}
+    @frozen public enum Spine {}
 }

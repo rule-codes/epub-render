@@ -1,7 +1,7 @@
 public import IETF_BCP_47
 
 extension EPUB.Render {
-    public enum Chapter {}
+    @frozen public enum Chapter {}
 }
 
 extension EPUB.Render.Chapter {

@@ -1,7 +1,7 @@
 public import IETF_RFC_3987
 
 extension EPUB.Render.Navigation {
-    public struct Item: Sendable {
+    @frozen public struct Item: Sendable {
         public var title: String
         public var href: IETF.RFC.`3987`.IRI.Reference
         public var children: [Item]

@@ -30,7 +30,7 @@
     "NeverUseForceTry": false,
     "NeverUseImplicitlyUnwrappedOptionals": false,
     "NoAccessLevelOnExtensionDeclaration": true,
-    "NoAssignmentInExpressions": false,
+    "NoAssignmentInExpressions": true,
     "NoBlockComments": false,
     "NoCasesWithOnlyFallthrough": true,
     "NoEmptyTrailingClosureParentheses": true,

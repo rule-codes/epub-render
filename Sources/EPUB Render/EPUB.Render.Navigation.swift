@@ -3,13 +3,11 @@ import IETF_RFC_3987
 
 extension EPUB.Render {
 
-    public enum Navigation {}
+    @frozen public enum Navigation {}
 }
 
 extension EPUB.Render.Navigation {
 
-    /// Throws ``Error/empty`` when `items` is empty: EPUB requires the `toc`
-    /// nav's list to hold at least one entry.
     public static func xhtml(
         title: String,
         heading: String,
