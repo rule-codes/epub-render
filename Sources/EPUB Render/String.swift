@@ -5,27 +5,22 @@ func escapeXML(_ string: String) -> String {
     }
     var result = ""
     result.reserveCapacity(string.utf8.count + 16)
-    for scalar in string.unicodeScalars {
-        switch scalar {
-        case "&":
-            result += "&amp;"
-
-        case "<":
-            result += "&lt;"
-
-        case ">":
-            result += "&gt;"
-
-        case "\"":
-            result += "&quot;"
-
-        case "'":
-            result += "&apos;"
-
-        default:
-            result.unicodeScalars.append(scalar)
+    var run = string.utf8.startIndex
+    for index in string.utf8.indices {
+        let entity: String
+        switch string.utf8[index] {
+        case UInt8(ascii: "&"): entity = "&amp;"
+        case UInt8(ascii: "<"): entity = "&lt;"
+        case UInt8(ascii: ">"): entity = "&gt;"
+        case UInt8(ascii: "\""): entity = "&quot;"
+        case UInt8(ascii: "'"): entity = "&apos;"
+        default: continue
         }
+        result += string[run..<index]
+        result += entity
+        run = string.utf8.index(after: index)
     }
+    result += string[run...]
     return result
 }
 
