@@ -1,29 +1,42 @@
 @usableFromInline
 func escapeXML(_ string: String) -> String {
-    var result: [UInt8] = []
-    result.reserveCapacity(string.utf8.count)
-    for byte in string.utf8 {
-        switch byte {
-        case UInt8(ascii: "&"):
-            result += "&amp;".utf8
+    guard string.utf8.contains(where: isXMLSpecial) else {
+        return string
+    }
+    var result = ""
+    result.reserveCapacity(string.utf8.count + 16)
+    for scalar in string.unicodeScalars {
+        switch scalar {
+        case "&":
+            result += "&amp;"
 
-        case UInt8(ascii: "<"):
-            result += "&lt;".utf8
+        case "<":
+            result += "&lt;"
 
-        case UInt8(ascii: ">"):
-            result += "&gt;".utf8
+        case ">":
+            result += "&gt;"
 
-        case UInt8(ascii: "\""):
-            result += "&quot;".utf8
+        case "\"":
+            result += "&quot;"
 
-        case UInt8(ascii: "'"):
-            result += "&apos;".utf8
+        case "'":
+            result += "&apos;"
 
         default:
-            result.append(byte)
+            result.unicodeScalars.append(scalar)
         }
     }
-    return String(decoding: result, as: UTF8.self)
+    return result
+}
+
+private func isXMLSpecial(_ byte: UInt8) -> Bool {
+    switch byte {
+    case UInt8(ascii: "&"), UInt8(ascii: "<"), UInt8(ascii: ">"), UInt8(ascii: "\""), UInt8(ascii: "'"):
+        true
+
+    default:
+        false
+    }
 }
 
 extension String {
