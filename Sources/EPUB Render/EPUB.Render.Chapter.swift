@@ -1,3 +1,6 @@
+import Byte
+public import HTML
+import HTML_Render
 public import IETF_BCP_47
 
 extension EPUB.Render {
@@ -5,6 +8,20 @@ extension EPUB.Render {
 }
 
 extension EPUB.Render.Chapter {
+    public static func xhtml(
+        title: String,
+        language: IETF.BCP.`47`.Tag,
+        stylesheets: [String] = [],
+        @HTML.Builder content: () -> some HTML.View
+    ) -> String {
+        xhtml(
+            title: title,
+            body: String(decoding: [Byte](content()), as: UTF8.self),
+            language: language,
+            stylesheets: stylesheets
+        )
+    }
+
     public static func xhtml(
         title: String,
         body: String,

@@ -1,7 +1,7 @@
 public import IETF_RFC_3987
 
 extension EPUB.Render.Package {
-    @frozen public struct Item: Sendable {
+    @frozen public struct Item {
         public var id: String
         public var href: IETF.RFC.`3987`.IRI.Reference
         public var media: String
@@ -15,3 +15,6 @@ extension EPUB.Render.Package {
         }
     }
 }
+
+extension EPUB.Render.Package.Item: Swift.Equatable {}
+extension EPUB.Render.Package.Item: Swift.Hashable {}

@@ -12,22 +12,13 @@
     extension Allocations {
 
         @Test
-        func `EPUB Render Chapter Document`() throws {
-            let language = try IETF.BCP.`47`.Tag("en")
-            Self.record("EPUB.Render.Chapter.Document.init(title:language:stylesheets:content:)", expected: 0) {
-                Benchmark.consume(EPUB.Render.Chapter.Document(title: "One", language: language) { "Text" })
-            }
-            let document = EPUB.Render.Chapter.Document(title: "One", language: language) { "Text" }
-            Self.record("EPUB.Render.Chapter.Document.xhtml()", expected: 9) {
-                Benchmark.consume(document.xhtml())
-            }
-        }
-
-        @Test
         func `EPUB Render Chapter xhtml`() throws {
             let language = try IETF.BCP.`47`.Tag("en")
             Self.record("EPUB.Render.Chapter.xhtml(title:body:language:stylesheets:)", expected: 5) {
                 Benchmark.consume(EPUB.Render.Chapter.xhtml(title: "One", body: "<p>Text</p>", language: language))
+            }
+            Self.record("EPUB.Render.Chapter.xhtml(title:language:stylesheets:content:)", expected: 8) {
+                Benchmark.consume(EPUB.Render.Chapter.xhtml(title: "One", language: language) { "Text" })
             }
         }
 

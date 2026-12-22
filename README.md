@@ -29,7 +29,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `EPUB.Render` (enum)
 - `EPUB.Render.Chapter` (enum)
-- `EPUB.Render.Chapter.Document` (struct)
 - `EPUB.Render.Container` (enum)
 - `EPUB.Render.Context` (struct)
 - `EPUB.Render.Navigation` (enum)

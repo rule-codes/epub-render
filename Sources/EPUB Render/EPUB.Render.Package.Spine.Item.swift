@@ -1,6 +1,6 @@
 extension EPUB.Render.Package.Spine {
 
-    @frozen public struct Item: Sendable {
+    @frozen public struct Item {
         public var idref: String
         public var linear: Bool
 
@@ -10,3 +10,6 @@ extension EPUB.Render.Package.Spine {
         }
     }
 }
+
+extension EPUB.Render.Package.Spine.Item: Swift.Equatable {}
+extension EPUB.Render.Package.Spine.Item: Swift.Hashable {}

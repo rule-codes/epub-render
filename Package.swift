@@ -45,6 +45,7 @@ let package = Package(
             dependencies: [
                 .target(name: "EPUB Render"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "HTML", package: "html"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "ISO 8601", package: "iso-8601"),
