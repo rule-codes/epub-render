@@ -3,7 +3,7 @@
     import Byte
     import EPUB_Render
     import HTML
-    import HTML_Render
+    import WHATWG_HTML_Render
     import IETF_BCP_47
     import IETF_RFC_3987
     import ISO_8601
