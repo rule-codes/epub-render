@@ -1,7 +1,6 @@
 import Byte
 public import HTML
 public import IETF_BCP_47
-import WHATWG_HTML_Render
 
 extension EPUB.Render {
     @frozen public enum Chapter {}
