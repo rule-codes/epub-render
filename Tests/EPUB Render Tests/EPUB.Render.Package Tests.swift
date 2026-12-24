@@ -1,6 +1,6 @@
 import IETF_BCP_47
 import IETF_RFC_3987
-import ISO_8601
+import ISO_8601_1
 import Testing
 
 @testable import EPUB_Render
@@ -16,7 +16,7 @@ extension `EPUB.Render.Package Tests` {
                 identifier: "urn:uuid:example",
                 title: "Example",
                 language: try IETF.BCP.`47`.Tag("en"),
-                modified: try ISO.`8601`.DateTime(year: 2025, month: 1, day: 2)
+                modified: try ISO.`8601`.`1`.DateTime(year: 2025, month: 1, day: 2)
             )
         }
 

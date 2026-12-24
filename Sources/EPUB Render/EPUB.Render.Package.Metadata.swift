@@ -1,5 +1,5 @@
 public import IETF_BCP_47
-public import ISO_8601
+public import ISO_8601_1
 
 extension EPUB.Render.Package {
     @frozen public struct Metadata {
@@ -8,10 +8,10 @@ extension EPUB.Render.Package {
         public var language: IETF.BCP.`47`.Tag
         public var creators: [String]
         public var publisher: String?
-        public var date: ISO.`8601`.CalendarDate.Reduced?
+        public var date: ISO.`8601`.`1`.CalendarDate.Reduced?
         public var description: String?
         public var subjects: [String]
-        public var modified: ISO.`8601`.DateTime
+        public var modified: ISO.`8601`.`1`.DateTime
 
         public init(
             identifier: String,
@@ -19,10 +19,10 @@ extension EPUB.Render.Package {
             language: IETF.BCP.`47`.Tag,
             creators: [String] = [],
             publisher: String? = nil,
-            date: ISO.`8601`.CalendarDate.Reduced? = nil,
+            date: ISO.`8601`.`1`.CalendarDate.Reduced? = nil,
             description: String? = nil,
             subjects: [String] = [],
-            modified: ISO.`8601`.DateTime
+            modified: ISO.`8601`.`1`.DateTime
         ) {
             self.identifier = identifier
             self.title = title

@@ -1,6 +1,6 @@
 import IETF_BCP_47
 import IETF_RFC_3987
-import ISO_8601
+import ISO_8601_1
 
 extension EPUB.Render {
 
@@ -9,8 +9,8 @@ extension EPUB.Render {
 
 extension EPUB.Render.Package {
 
-    private static func modifiedText(_ value: ISO.`8601`.DateTime) -> String {
-        let text = ISO.`8601`.DateTime.Formatter.format(value, timezone: .utc)
+    private static func modifiedText(_ value: ISO.`8601`.`1`.DateTime) -> String {
+        let text = ISO.`8601`.`1`.DateTime.Formatter.format(value, timezone: .utc)
         guard let fraction = text.firstIndex(of: ".") else { return text }
         return String(text[..<fraction]) + "Z"
     }

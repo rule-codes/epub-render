@@ -5,7 +5,7 @@
     import HTML
     import IETF_BCP_47
     import IETF_RFC_3987
-    import ISO_8601
+    import ISO_8601_1
     import Testing
 
     extension Allocations {
@@ -24,7 +24,7 @@
         @Test
         func `EPUB Render Package Metadata`() throws {
             let language = try IETF.BCP.`47`.Tag("en")
-            let modified = try ISO.`8601`.DateTime(year: 2025, month: 1, day: 2)
+            let modified = try ISO.`8601`.`1`.DateTime(year: 2025, month: 1, day: 2)
             Self.record(
                 "EPUB.Render.Package.Metadata.init(identifier:title:language:creators:publisher:date:description:subjects:modified:)",
                 expected: 0
@@ -75,7 +75,7 @@
                 identifier: "urn:uuid:example",
                 title: "Example",
                 language: try IETF.BCP.`47`.Tag("en"),
-                modified: try ISO.`8601`.DateTime(year: 2025, month: 1, day: 2)
+                modified: try ISO.`8601`.`1`.DateTime(year: 2025, month: 1, day: 2)
             )
             let manifest = [EPUB.Render.Package.Item(id: "one", href: href, media: "application/xhtml+xml")]
             let spine = [EPUB.Render.Package.Spine.Item(idref: "one")]
