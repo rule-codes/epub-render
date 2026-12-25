@@ -23,11 +23,13 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "EPUB Render",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "EPUB", package: "epub"),
                 .product(name: "HTML", package: "html"),
