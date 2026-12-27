@@ -30,7 +30,7 @@ extension EPUB.Render.Navigation {
 
             """
 
-        xml += renderList(items, indent: 4)
+        xml += renderList(items, indentation: "    ")
 
         xml += """
               </nav>
@@ -42,22 +42,19 @@ extension EPUB.Render.Navigation {
         return xml
     }
 
-    private static func renderList(_ items: [Item], indent: Int) -> String {
-        guard !items.isEmpty else { return "" }
-
-        let spaces = String(repeating: " ", count: indent)
-        var xml = "\(spaces)<ol>\n"
+    private static func renderList(_ items: [Item], indentation: String) -> String {
+        var xml = "\(indentation)<ol>\n"
 
         for item in items {
-            xml += "\(spaces)  <li>\n"
-            xml += "\(spaces)    <a href=\"\(escapeXML(item.href.value))\">\(escapeXML(item.title))</a>\n"
+            xml += "\(indentation)  <li>\n"
+            xml += "\(indentation)    <a href=\"\(escapeXML(item.href.value))\">\(escapeXML(item.title))</a>\n"
             if !item.children.isEmpty {
-                xml += renderList(item.children, indent: indent + 4)
+                xml += renderList(item.children, indentation: indentation + "    ")
             }
-            xml += "\(spaces)  </li>\n"
+            xml += "\(indentation)  </li>\n"
         }
 
-        xml += "\(spaces)</ol>\n"
+        xml += "\(indentation)</ol>\n"
         return xml
     }
 }

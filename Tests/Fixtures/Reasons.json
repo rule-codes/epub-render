@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/EPUB Render/String.swift escapeXML index",
+    "digest": "f2cce8366ea5b5aa-47981a8cf45c70d5",
+    "claim": "safe",
+    "reason": "`let next = rest.firstIndex(where: isXMLSpecial) ?? rest.endIndex` in this function makes `next` an index of `rest` or its end, and `rest` does not change between that line and this slice, so `rest[..<next]` is in bounds. The form that the tool can prove, a guard that returns when no index is found, was 30% slower on long text (15.5 against 11.8 microseconds before, five runs each).",
+    "writer": 9642
+  },
+  {
+    "place": "Sources/EPUB Render/String.swift escapeXML index",
+    "digest": "c87b40310d814f4d-47981a8cf45c70d5",
+    "claim": "safe",
+    "reason": "`let next = rest.firstIndex(where: isXMLSpecial) ?? rest.endIndex` in this function makes `next` an index of `rest` or its end, and `rest` does not change between that line and this slice, so `rest[next...]` is in bounds, and empty at the end. The form that the tool can prove, a guard that returns when no index is found, was 30% slower on long text (15.5 against 11.8 microseconds before, five runs each).",
+    "writer": 9642
+  }
+]

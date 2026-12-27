@@ -9,12 +9,6 @@ extension EPUB.Render {
 
 extension EPUB.Render.Package {
 
-    private static func modifiedText(_ value: ISO.`8601`.`1`.DateTime) -> String {
-        let text = ISO.`8601`.`1`.DateTime.Formatter.format(value, timezone: .utc)
-        guard let fraction = text.firstIndex(of: ".") else { return text }
-        return String(text[..<fraction]) + "Z"
-    }
-
     public static func xml(
         metadata: Metadata,
         manifest: [Item],
@@ -55,7 +49,8 @@ extension EPUB.Render.Package {
             xml += "    <dc:subject>\(escapeXML(subject))</dc:subject>\n"
         }
 
-        xml += "    <meta property=\"dcterms:modified\">\(modifiedText(metadata.modified))</meta>\n"
+        let modified = ISO.`8601`.`1`.DateTime.Formatter.format(metadata.modified, timezone: .utc, fraction: .digits(0))
+        xml += "    <meta property=\"dcterms:modified\">\(modified)</meta>\n"
         xml += "  </metadata>\n"
         xml += "  <manifest>\n"
 
