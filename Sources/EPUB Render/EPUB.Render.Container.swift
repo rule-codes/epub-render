@@ -2,7 +2,7 @@ public import IETF_RFC_3987
 
 extension EPUB.Render {
 
-    @frozen public enum Container {}
+    public enum Container {}
 }
 
 extension EPUB.Render.Container {

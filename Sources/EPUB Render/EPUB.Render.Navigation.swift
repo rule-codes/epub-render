@@ -3,7 +3,7 @@ import IETF_RFC_3987
 
 extension EPUB.Render {
 
-    @frozen public enum Navigation {}
+    public enum Navigation {}
 }
 
 extension EPUB.Render.Navigation {

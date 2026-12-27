@@ -4,7 +4,7 @@ import ISO_8601_1
 
 extension EPUB.Render {
 
-    @frozen public enum Package {}
+    public enum Package {}
 }
 
 extension EPUB.Render.Package {

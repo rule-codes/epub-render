@@ -1,5 +1,5 @@
 extension EPUB {
-    @frozen public enum Render {}
+    public enum Render {}
 }
 
 extension EPUB.Render {
