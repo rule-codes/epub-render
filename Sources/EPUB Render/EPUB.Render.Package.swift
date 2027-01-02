@@ -14,7 +14,7 @@ extension EPUB.Render.Package {
         manifest: [Item],
         spine: [Spine.Item]
     ) throws(EPUB.Render.Package.Error) -> String {
-        let manifestIDs = Set(manifest.map(\.id))
+        let manifestIDs = Set(manifest.map({ $0.id }))
         if let unknown = spine.first(where: { !manifestIDs.contains($0.idref) }) {
             throw .unknownSpineItem(idref: unknown.idref)
         }

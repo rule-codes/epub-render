@@ -15,7 +15,7 @@ struct `Render Tests` {
 
     @Test
     func `EPUB output`() {
-        let output = EPUB.Render.Output(data: [0x50, 0x4B, 0x03, 0x04].map(Byte.init(bitPattern:)))
+        let output = EPUB.Render.Output(data: [Byte](bitPatterns: [0x50, 0x4B, 0x03, 0x04]))
         #expect(output.data.count == 4)
     }
 
